@@ -5,6 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Mechanism Notebook</title>
+  <meta name="google-site-verification" content="vePJqQA6Hs9VQwvn_ubDyxrjcHykMrl2-bXnGwnBUNA" />
   <meta name="claude:search"
     content="An organic chemistry reaction simulator for JEE Advanced and Olympiad study. Pick a compound, add reagents and conditions, and watch the curly-arrow mechanism, energy profile and product. Discover formal named reactions by experimenting. Handwritten AMOLED Gruvbox lab notebook style.">
   <link
@@ -358,10 +359,16 @@
     }
 
     #vd {
+      --vd-from: .68em; --vd-to: .78em; --vd-arrow: .55em;
       font-size: 31px;
       color: var(--ink);
       line-height: 1.15
     }
+    #vd .vd-from, #vd .vd-to { display: block; line-height: 1.15; overflow-wrap: break-word }
+    #vd .vd-word { display: inline-block; max-width: 100% }
+    #vd .vd-from { font-size: var(--vd-from); color: var(--ink) }
+    #vd .vd-to { font-size: var(--vd-to); color: var(--hi) }
+    #vd .vd-arrow { display: block; width: max-content; margin: 2px auto; font-size: var(--vd-arrow); line-height: 1; color: var(--hi); text-align: center; transform: rotate(90deg) }
 
     #badge {
       color: var(--hi);
@@ -434,12 +441,14 @@
       border-color: var(--green)
     }
 
-    .res-head{display:flex;gap:16px;align-items:flex-start}
-    .res-main{flex:1;min-width:0}
-    #flaskSvg{width:112px;height:122px;flex-shrink:0}
-    #mixSum{margin:0 0 4px}
+    .res-head{display:grid;grid-template-columns:112px minmax(0,1fr);column-gap:16px;row-gap:6px;align-items:start}
+    .res-main{display:contents}
+    #flaskSvg{grid-column:1;grid-row:1;width:112px;height:122px;flex-shrink:0}
+    #mixSum{grid-column:2;grid-row:1;margin:0 0 4px}
+    #vd{grid-column:1/-1;grid-row:2}
+    #badge,#paths,#rwhy,#fixBox,#nearBox{grid-column:1/-1}
     .cmp{margin-top:12px;padding-top:10px;border-top:1px dashed var(--rule);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-    @media(max-width:560px){.res-head{flex-direction:column;align-items:stretch}#flaskSvg{width:96px;height:104px;margin:auto}}
+    @media(max-width:560px){.res-head{grid-template-columns:96px minmax(0,1fr);align-items:stretch}#flaskSvg{width:96px;height:104px;margin:auto}}
 
     .bench {
       display: grid;
@@ -684,7 +693,7 @@
       .brand { min-width: 0 }
       nav button { padding: 4px 9px; font-size: 13.5px }
       /* keep the verdict beside a small flask so the mechanism sits higher on screen */
-      .res-head { flex-direction: row; align-items: center; gap: 12px }
+      .res-head { grid-template-columns: 66px minmax(0, 1fr); align-items: center; column-gap: 12px }
       #flaskSvg { width: 66px; height: 72px; margin: 0 }
       #vd { font-size: 25px }
     }
@@ -5691,6 +5700,15 @@ const VIS = {
         paint();
       }
 
+      function routeLine(className, text) {
+        const node = el('span', {className});
+        text.split(/(\s+)/).forEach(part => {
+          if (!part) return;
+          node.append(/^\s+$/.test(part) ? document.createTextNode(part) : el('span', {className: 'vd-word', textContent: part}));
+        });
+        return node;
+      }
+
       function paint() {
         const comp = COMPOUNDS[st.g];
         st.n = Math.max(st.n, comp.minC);
@@ -5788,9 +5806,19 @@ const VIS = {
           (condBits.length ? `  (${condBits.join(', ')})` : '');
         $('mixSum').textContent = 'In flask: ' + mixText;
 
-        $('vd').textContent = o.k === 'rx'
-          ? `${mult > 1 ? mult + ' ' : ''}${label} → ${o.to ? compoundName(o.to) : (o.outLabel || (o.p ? o.p.id + ' product' : ''))}`
-          : statusText[0];
+        const vd = $('vd');
+        vd.textContent = '';
+        if (o.k === 'rx') {
+          const fromText = `${mult > 1 ? mult + ' × ' : ''}${label}`;
+          const toText = o.to ? compoundName(o.to) : (o.outLabel || (o.p ? o.p.id + ' product' : ''));
+          if (toText) {
+            vd.append(
+              routeLine('vd-from', fromText),
+              el('span', {className: 'vd-arrow', textContent: ' → '}),
+              routeLine('vd-to', toText)
+            );
+          } else vd.textContent = fromText;
+        } else vd.textContent = statusText[0];
         $('rwhy').textContent = o.k === 'rx' ? '' : statusText[1];
 
         const fixBox = $('fixBox');
