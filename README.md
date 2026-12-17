@@ -22,19 +22,21 @@ An interactive organic chemistry sandbox that runs in your browser: no install, 
 
 ## Why this exists
 
-I started with no background in organic chemistry, and I kept running into the same issue: it felt like something you had to memorise. I saw my friends memorising it, or saying it is hard to visualise. Like Organic Chemisty is perhaps the most visual based subject, that is taught on a 2D blackboard or paper, how is one suppose to understand its essence?. So I built a place where I could just *mix stuffs* and see what happens. It helped me more than I expected. Poking around in the flask is how I finally started to see why reactions go the way they do.
+I started with no background in organic chemistry, and I kept running into the same issue: it felt like something you had to memorise. I saw my friends memorising it, or saying it is hard to visualise. Like Organic Chemistry is perhaps the most visual based subject, that is taught on a 2D blackboard or paper, how is one supposed to understand it's essence? So I built a place where I could just *mix stuff* and see what happens. Personally, it helped me a lot. Poking around in the flask is how I finally started to see why reactions go the way they do.
 
-I made this for myself first. If it helps other students who feel a little less lost in OC and finally saves one from the curse of roting, then that in itself would make me happy.
+I made this for myself first. If it helps other students who feel a little less lost in OC and finally saves one rote learning, then that in itself would make me happy.
+
+I made this on the day right before my Chemistry finals for grade 12, because I studied almost none for Organic, and it was seriously impossible for me to memorise so many reactions, so I just spammed Claude and Google AI studio and got a prototype working, and was actually able to learn Ethane -> Salicylic Acid. Did it come? No. But then I decided to continue and now am spamming DeepSeek along the way to "perfect" it.
 
 ---
 
 ## What you can do
 
 **1. Choose a compound.**
-There is a lot of compounds across families (alkanes, alkenes and alkynes, haloalkanes, alcohols and ethers, carbonyls, acid derivatives, amines, organometallics, aromatics, phenols and diazonium salts, and more). Oh you can choose carbon count too.
+There are a lot of compounds across families (alkanes, alkenes and alkynes, haloalkanes, alcohols and ethers, carbonyls, acid derivatives, amines, organometallics, aromatics, phenols and diazonium salts, and more). Oh you can choose carbon count too.
 
 **2. Add reagents.**
-Mix any reagents: acids and halogens, bases and nucleophiles, reductants, oxidants, and so on. There is a search box if you already know what you want (like search `BH3` or `NaOH` or my favourite 'NO2' and you know what can be made from it with Toluene).
+Mix any reagents: acids and halogens, bases and nucleophiles, reductants, oxidants, and so on. There is a search box if you already know what you want (like search `BH3` or `NaOH` or my favourite `NO2` and you know what can be made from it with Toluene).
 
 **3. Set the conditions.**
 Choose a solvent (water, alcohol, dry ether, or acetone/DMSO. By default it is 'Any' to save you headaches), slide the temperature from 0–5 °C up to hot, and switch light (hν) on or off. Conditions change the outcome.
@@ -106,8 +108,6 @@ It is hosted on Cloudflare Pages.
 ## A note on accuracy
 
 This is a learning tool, not really a reference. Mechanisms are simplified to what one "usually" needs, and a few outcomes are deliberately stylised (for example, the 0–5 °C setting also stands in for DIBAL-H at −78 °C). If something looks wrong, please open an issue. I would genuinely like to know, and fix it.
-
-I made this on the day right before my Chemistry finals for grade 12, because I studied almost none for Organic, and it was seriously impossible for me to memorise so many reactions, so I just spammed Claude and Google AI studio and got a prototype working, and was actually able to learn Ethane -> Salicyclic Acid. Did it come? No. But then I decided to continue and now am spamming DeepSeek along the way to "perfect" it.
 
 ---
 
