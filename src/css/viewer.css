@@ -1,0 +1,329 @@
+    .bench {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+      gap: 20px
+    }
+
+    @media(max-width:720px) {
+      .bench {
+        grid-template-columns: 1fr
+      }
+
+      #mol {
+        height: min(62vh, 560px)
+      }
+
+      #msg {
+        display: block;
+        position: static;
+        margin: 8px 0 14px;
+        line-height: 1.25;
+        min-height: 1.4em;
+        overflow: visible
+      }
+
+      .bench>div {
+        min-width: 0
+      }
+
+      .bench>div+div {
+        margin-top: 6px
+      }
+
+      #title {
+        display: block;
+        position: static;
+        margin: 0 0 4px;
+        line-height: 1.25;
+        overflow-wrap: anywhere
+      }
+    }
+
+    svg {
+      width: 100%;
+      display: block;
+      user-select: none
+    }
+
+    #mol {
+      background: linear-gradient(var(--rule) 1px, transparent 1px) 0 0/100% 28px var(--bg);
+      border: 1px solid var(--rule);
+      border-radius: 10px;
+      cursor: grab;
+      touch-action: none
+    }
+
+    #mol:active {
+      cursor: grabbing
+    }
+
+    input[type=range] {
+      width: 100%;
+      accent-color: var(--hi);
+      padding: 0;
+      margin: 10px 0 6px;
+      background: transparent;
+      border: none
+    }
+
+    #en {
+      background: var(--bg);
+      border: 1px solid var(--rule);
+      border-radius: 10px;
+      padding: 4px;
+      margin: 8px 0
+    }
+
+    #note {
+      min-height: 5.5em;
+      max-height: 7.5em;
+      overflow: auto;
+      margin: 6px 0
+    }
+
+    #title {
+      min-height: 1.3em;
+      color: var(--hi)
+    }
+
+    #facts {
+      min-height: 4.5em;
+      font-size: 13.5px;
+      margin: 6px 0 0
+    }
+
+    .molWrap {
+      position: relative
+    }
+
+    .zoomBtns {
+      display: none;
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      z-index: 3;
+      flex-direction: column;
+      gap: 6px
+    }
+
+    .zoomBtns button {
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border-radius: 50%;
+      font-size: 22px;
+      line-height: 1;
+      color: var(--ink);
+      background: rgba(0, 0, 0, .72);
+      border: 1px solid var(--line);
+      touch-action: manipulation
+    }
+
+    .zoomBtns button:active {
+      border-color: var(--hi);
+      color: var(--hi)
+    }
+
+    @media (max-width: 900px) {
+      .zoomBtns {
+        display: flex
+      }
+    }
+
+    .rotHint {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 8px;
+      text-align: center;
+      font-size: 11px;
+      letter-spacing: .02em;
+      color: var(--faint);
+      opacity: .75;
+      pointer-events: none;
+      transition: opacity .6s ease;
+    }
+
+    .rotHint.gone {
+      opacity: 0
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .rotHint {
+        transition: none
+      }
+    }
+
+    #msg {
+      min-height: 1.4em;
+      font-size: 20px;
+      color: var(--dim);
+      margin-top: 4px
+    }
+
+    .vbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px
+    }
+
+    .vbar p {
+      margin: 0
+    }
+
+    #stepInfo {
+      font-size: 12.5px;
+      color: var(--dim)
+    }
+
+    #viewer.expanded {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      margin: 0;
+      border-radius: 0;
+      border: none;
+      background: var(--bg);
+      padding: calc(env(safe-area-inset-top, 0px) + 14px) 22px calc(env(safe-area-inset-bottom, 0px) + 14px);
+      display: flex;
+      flex-direction: column;
+      overflow: auto;
+      overscroll-behavior: none
+    }
+
+    #viewer.expanded .bench {
+      flex: 1;
+      min-height: 0;
+      grid-template-columns: minmax(0, 2.1fr) minmax(280px, 1fr);
+      align-items: center
+    }
+
+    #viewer.expanded #mol {
+      max-height: calc(100vh - 180px)
+    }
+
+    @media(max-width:720px) {
+      #viewer.expanded {
+        padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 24px)
+      }
+
+      #viewer.expanded .bench {
+        display: flex;
+        flex-direction: column;
+        flex: 0 0 auto;
+        min-height: 0
+      }
+
+      #viewer.expanded .bench>div:first-child {
+        display: flex;
+        flex-direction: column;
+        flex: 0 0 auto;
+        min-height: 0
+      }
+
+      #viewer.expanded .molWrap {
+        display: flex;
+        flex-direction: column;
+        flex: 0 0 auto;
+        min-height: 0
+      }
+
+      #viewer.expanded #mol {
+        height: min(46vh, 520px);
+        max-height: none;
+        flex: none;
+        min-height: 0
+      }
+
+      #viewer.expanded .bench>div:last-child {
+        flex-shrink: 0
+      }
+    }
+
+    dialog {
+      background: var(--card);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      width: min(660px, 94vw);
+      max-height: 86vh;
+      padding: 20px;
+      box-shadow: 0 20px 60px #000
+    }
+
+    dialog::backdrop {
+      background: rgba(0, 0, 0, .84);
+      backdrop-filter: blur(3px)
+    }
+
+    .x {
+      float: right
+    }
+
+    .prog {
+      height: 6px;
+      background: var(--bg);
+      border: 1px solid var(--rule);
+      border-radius: 99px;
+      overflow: hidden;
+      margin: 8px 0 12px
+    }
+
+    .prog>i {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, var(--pen), var(--hi));
+      width: 0%;
+      transition: width .25s
+    }
+
+    #nl {
+      max-height: 52vh;
+      overflow: auto;
+      padding-right: 4px
+    }
+
+    #nl>div {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 0;
+      border-bottom: 1px dashed var(--rule)
+    }
+
+    #win {
+      margin-top: 10px;
+      font-size: 28px;
+      color: var(--green)
+    }
+
+    #why {
+      margin: 4px 0 0
+    }
+
+    @keyframes pop {
+      from {
+        transform: scale(.94);
+        opacity: .3
+      }
+
+      to {
+        transform: none;
+        opacity: 1
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      #badge.new {
+        animation: none
+      }
+
+      button,
+      .prog>i,
+      .path-btn::before {
+        transition: none
+      }
+    }

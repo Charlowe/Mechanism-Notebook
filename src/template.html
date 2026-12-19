@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mechanism Notebook</title>
+  <meta name="google-site-verification" content="vePJqQA6Hs9VQwvn_ubDyxrjcHykMrl2-bXnGwnBUNA" />
+  <meta name="description"
+    content="Interactive organic chemistry mechanism simulator. Mix compounds and reagents, adjust temperature or light, and step through electron-pushing arrows and named reactions." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <!-- @STYLE -->
+</head>
+
+<body>
+  <header>
+    <div class="brand">
+      <h1>Mechanism Notebook</h1>
+      <button id="sbToggle" class="setupChip" type="button" aria-expanded="false" aria-controls="setup"
+        title="Compound, reagents and conditions"><span class="sc-ico" aria-hidden="true"></span><span
+          class="sc-label">Setup</span><span class="sc-sum" id="sbSum"></span></button>
+    </div>
+    <nav class="row">
+      <button data-d="named">Named reactions <span id="nc" class="dim"></span></button>
+    </nav>
+  </header>
+
+  <div id="sbScrim" hidden></div>
+  <div id="appScroll">
+    <div class="app">
+      <aside id="setup" class="card" aria-label="Flask">
+        <div>
+          <h2>1. Compound</h2>
+          <div class="row">
+            <select id="fam" aria-label="Compound family"></select>
+            <select id="cnt" aria-label="Carbon count"></select>
+          </div>
+          <div class="struct-box">
+            <div id="cname" class="hand"></div>
+            <svg id="struct" role="img"></svg>
+          </div>
+          <div id="hist" class="row dim sm"></div>
+        </div>
+
+        <div>
+          <h2>2. Reagents <span id="rcount" class="dim sm"
+              style="font-family:'IBM Plex Sans',sans-serif;font-weight:400"></span></h2>
+          <div id="tray" class="row"></div>
+          <button id="condSum" class="cond-sum" type="button" title="Jump to solvent, temperature and light"></button>
+          <div class="search-wrap">
+            <input id="rq" type="search" placeholder="Filter reagents (e.g. Br, BH3, NaOH)"
+              aria-label="Filter reagents">
+            <button id="rqClr" class="search-clr" type="button" aria-label="Clear filter" hidden>×</button>
+          </div>
+          <div id="pal"></div>
+        </div>
+
+        <div id="condSec">
+          <h2>3. Conditions <button id="rstCond" class="chip" type="button" hidden
+              style="font-family:'IBM Plex Sans',sans-serif;font-weight:400">Reset</button></h2>
+          <p class="dim sm">Solvent</p>
+          <div id="solv" class="seg"></div>
+          <div class="temp-head">
+            <p class="dim sm" style="margin:0">Temperature</p>
+            <span id="tempVal" class="temp-pill"></span>
+          </div>
+          <input id="temp" type="range" min="0" max="4" step="1" value="1" aria-label="Temperature">
+          <div id="tempTicks" class="temp-ticks"></div>
+          <button id="lt" aria-pressed="false" style="margin-top:4px">Light (hν)</button>
+        </div>
+      </aside>
+
+      <div class="stack">
+        <section id="res" class="card glass" aria-live="polite">
+          <div class="res-head">
+            <svg id="flaskSvg" viewBox="0 0 120 132" role="img" aria-label="Reaction flask"></svg>
+            <div class="res-main">
+              <div id="mixSum" class="dim sm"></div>
+              <div id="vd" class="hand"></div>
+              <div id="badge"></div>
+              <div id="paths" class="row" style="margin-top:6px"></div>
+              <p id="rwhy"></p>
+              <div id="fixBox" class="row" hidden style="margin-top:8px"></div>
+              <div id="nearBox" class="row" hidden style="margin-top:8px"></div>
+            </div>
+          </div>
+          <p id="plab" class="dim sm" hidden>Electron pushes</p>
+          <ol id="pushes"></ol>
+          <button id="cont" hidden></button>
+          <div id="cmpBox" class="cmp" hidden></div>
+        </section>
+
+        <section id="viewer" class="card glass" hidden>
+          <div id="vbarChip" class="vbar glass">
+            <p id="srcl" class="dim sm"></p>
+            <div class="row">
+              <span id="stepInfo"></span>
+              <button id="expandBtn" class="chip" type="button" aria-pressed="false"
+                title="Expand viewer (Esc to close)">⤢ Focus</button>
+            </div>
+          </div>
+          <div id="varTabs" class="vtabs" role="tablist" hidden></div>
+          <div class="bench">
+            <div>
+              <div class="molWrap">
+                <svg id="mol" viewBox="-320 -200 640 400" role="img"
+                  aria-label="3D molecule. Drag to rotate, two fingers to pan and zoom"></svg>
+                <div id="rotHint" class="rotHint" aria-hidden="true"></div>
+                <div id="zoomBtns" class="zoomBtns" role="group" aria-label="Zoom">
+                  <button id="zoomInBtn" type="button" aria-label="Zoom in" title="Zoom in">+</button>
+                  <button id="zoomOutBtn" type="button" aria-label="Zoom out" title="Zoom out">−</button>
+                </div>
+              </div>
+              <div id="playCard" class="glass">
+                <input type="range" id="t" min="0" step="0.01" value="0" aria-label="Reaction coordinate">
+                <div class="row">
+                  <button id="play">Play</button>
+                  <button id="prevStep" aria-label="Previous stage" title="Previous stage (←)">‹ Step</button>
+                  <button id="nextStep" aria-label="Next stage" title="Next stage (→)">Step ›</button>
+                  <button id="arrowsBtn" aria-pressed="true">Arrows</button>
+                  <button id="face" hidden>Attack other face</button>
+                  <button id="resetView" title="Reset 3D orientation">↺ View</button>
+                </div>
+                <div id="msg" class="hand" aria-live="polite">← / → to scrub</div>
+              </div>
+            </div>
+            <div id="infoCard" class="glass">
+              <div class="hand" id="title"></div>
+              <p id="note"></p>
+              <svg id="en" viewBox="0 0 360 200" role="img" aria-label="Energy profile"></svg>
+              <p id="facts" class="dim"></p>
+            </div>
+          </div>
+        </section>
+        <div id="noAnim" class="card glass" hidden><span class="hand"></span></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="dock" class="dock" role="group" aria-label="Switch between mixing and watching">
+    <button type="button" data-pane="mix" aria-pressed="false"><b>Mix</b><small id="dockMix">Pick
+        reagents</small></button>
+    <button type="button" data-pane="watch" aria-pressed="true"><b>Watch</b><small id="dockVd">Empty flask</small><i
+        id="dockDot" hidden></i></button>
+  </div>
+
+  <dialog id="dlg">
+    <form method="dialog"><button class="x" aria-label="Close">Close</button></form>
+    <section data-d="named">
+      <h2>Named reactions</h2>
+      <p class="dim" style="margin:4px 0">Discovered automatically when you find them in the flask. <label><input
+            type="checkbox" id="peek"> Show undiscovered</label></p>
+      <div class="prog"><i id="nprog"></i></div>
+      <input id="nq" type="search" placeholder="Search named reactions, substrates or reagents"
+        aria-label="Filter named reactions" style="width:100%;margin-bottom:8px">
+      <div id="nl"></div>
+    </section>
+
+  </dialog>
+
+  <!-- @SCRIPT -->
+</body>
+
+</html>

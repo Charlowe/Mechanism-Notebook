@@ -1,0 +1,719 @@
+    /* ============================================================
+       Polish pass: shorten the loop between "mix" and "watch"
+       Tokens first, so the look stays one edit away.
+       ============================================================ */
+    :root {
+      --r-card: 14px;
+      --r-ctl: 8px;
+      --r-pill: 99px;
+      --lamp: rgba(250, 189, 47, .10);
+      /* warm "desk lamp" tint */
+      --dock-h: 68px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, #0e0c0a, var(--card) 140px)
+    }
+
+    #res {
+      transition: box-shadow .5s, border-color .5s
+    }
+
+    #res[data-k="rx"] {
+      border-color: rgba(250, 189, 47, .22);
+      box-shadow: 0 0 44px -20px var(--lamp), 0 0 0 1px rgba(250, 189, 47, .05) inset
+    }
+
+    /* conditions are a lever novices never scroll to: surface them under the tray */
+    .cond-sum {
+      display: block;
+      width: 100%;
+      margin: 6px 0 0;
+      padding: 2px 0;
+      border: 0;
+      background: none;
+      text-align: left;
+      font-size: 12.5px;
+      color: var(--dim);
+      text-decoration: underline dotted;
+      text-underline-offset: 3px
+    }
+
+    .cond-sum:hover {
+      background: none;
+      color: var(--ink)
+    }
+
+    /* discovery reward: header counter shows progress and bumps on a find */
+    nav button {
+      position: relative;
+      overflow: hidden
+    }
+
+    nav button::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 2px;
+      width: var(--p, 0%);
+      background: var(--hi);
+      transition: width .6s
+    }
+
+    nav button.bump {
+      animation: bump .8s
+    }
+
+    @keyframes bump {
+      35% {
+        transform: scale(1.07);
+        border-color: var(--hi);
+        box-shadow: 0 0 18px -4px var(--hi)
+      }
+    }
+
+    #nl>div.ghost {
+      border-bottom-style: dashed;
+      opacity: .75
+    }
+
+    #nl>div.ghost span {
+      font-style: italic
+    }
+
+    /* Mix | Watch dock (phones/tablets): the two halves of the app, always one tap apart */
+    .dock {
+      display: none
+    }
+
+    #dockDot {
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--orange);
+      animation: dotpulse 1.4s ease-in-out infinite
+    }
+
+    @keyframes dotpulse {
+      50% {
+        box-shadow: 0 0 0 5px rgba(254, 128, 25, 0);
+        transform: scale(1.15)
+      }
+
+      0% {
+        box-shadow: 0 0 0 0 rgba(254, 128, 25, .5)
+      }
+    }
+
+    @media (max-width: 900px) {
+      #appScroll {
+        padding-bottom: calc(var(--dock-h) + 16px + env(safe-area-inset-bottom, 0px))
+      }
+
+      .dock {
+        display: grid;
+        grid-template-columns: 1fr 1.7fr;
+        gap: 8px;
+        position: fixed;
+        inset: auto 0 0;
+        z-index: 20;
+        padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+        background: rgba(0, 0, 0, .94);
+        backdrop-filter: blur(8px);
+        border-top: 1px solid var(--rule)
+      }
+
+      .dock button {
+        position: relative;
+        display: grid;
+        gap: 1px;
+        text-align: left;
+        min-height: 52px;
+        padding: 7px 14px;
+        border-radius: 12px;
+        overflow: hidden
+      }
+
+      .dock b {
+        font: 700 22px/1 Caveat, 'Segoe Script', cursive;
+        color: var(--ink)
+      }
+
+      .dock small {
+        font-size: 12px;
+        color: var(--dim);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis
+      }
+
+      .dock button[aria-pressed=true] {
+        border-color: var(--hi);
+        background: rgba(250, 189, 47, .1);
+        color: inherit
+      }
+
+      .dock button[aria-pressed=true] b {
+        color: var(--hi)
+      }
+
+      body[data-pane=mix] .stack {
+        display: none
+      }
+
+      body[data-pane=watch] #setup {
+        display: none
+      }
+
+      #cmpBox,
+      #fixBox,
+      #nearBox {
+        scroll-margin-bottom: var(--dock-h)
+      }
+    }
+
+    @media (max-width: 560px) {
+      header {
+        flex-wrap: nowrap;
+        padding: 8px 14px
+      }
+
+      h1 {
+        font-size: clamp(19px, 5.3vw, 25px);
+        white-space: nowrap
+      }
+
+      .brand {
+        min-width: 0
+      }
+
+      nav button {
+        padding: 4px 9px;
+        font-size: 13.5px
+      }
+
+      /* keep the verdict beside a small flask so the mechanism sits higher on screen */
+      .res-head {
+        grid-template-columns: 66px minmax(0, 1fr);
+        align-items: center;
+        column-gap: 12px
+      }
+
+      #flaskSvg {
+        width: 66px;
+        height: 72px;
+        margin: 0
+      }
+
+      #vd {
+        font-size: 25px
+      }
+    }
+
+    /* comfortable touch targets */
+    @media (pointer: coarse) {
+      .chip {
+        min-height: 34px;
+        padding: 5px 12px
+      }
+
+      #pal .row {
+        gap: 8px
+      }
+
+      .seg button,
+      #lt,
+      #play,
+      #prevStep,
+      #nextStep,
+      #arrowsBtn,
+      #resetView {
+        min-height: 40px
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      #dockDot,
+      nav button.bump {
+        animation: none
+      }
+
+      nav button::after,
+      #res {
+        transition: none
+      }
+    }
+
+    :root {
+      --hdr-h: 56px
+    }
+
+    .setupChip {
+      display: none
+    }
+
+    #sbScrim {
+      display: none
+    }
+
+    @media (min-width: 901px) {
+
+      /* header button */
+      .setupChip {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-left: 16px;
+        padding: 6px 14px;
+        border-radius: 99px;
+        font-size: 14px;
+        max-width: min(52vw, 560px);
+        cursor: pointer
+      }
+
+      .setupChip .sc-ico::before {
+        content: "☰"
+      }
+
+      .setupChip[aria-expanded="true"] .sc-ico::before {
+        content: "✕"
+      }
+
+      .setupChip[aria-expanded="true"] {
+        border-color: var(--hi);
+        color: var(--hi);
+        background: rgba(250, 189, 47, .08)
+      }
+
+      .setupChip .sc-sum {
+        color: var(--muted, #9a9a9a);
+        font-size: 13px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        min-width: 0
+      }
+
+      .setupChip .sc-sum:not(:empty)::before {
+        content: "·";
+        margin-right: 8px
+      }
+
+      .brand {
+        display: flex;
+        align-items: center
+      }
+
+      /* main area: one column (sidebar is no longer a grid column) */
+      .app {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: none;
+        padding: 16px 20px
+      }
+
+      /* sidebar = drawer */
+      #setup {
+        position: fixed;
+        top: var(--hdr-h);
+        left: 0;
+        bottom: 0;
+        width: min(420px, 92vw);
+        max-height: none;
+        overflow: auto;
+        z-index: 41;
+        align-self: auto;
+        border-radius: 0 14px 14px 0;
+        box-shadow: 8px 0 30px rgba(0, 0, 0, .55);
+        transform: translateX(-102%);
+        visibility: hidden;
+        transition: transform .25s ease, visibility 0s linear .25s
+      }
+
+      body.sb-open #setup {
+        transform: none;
+        visibility: visible;
+        transition: transform .25s ease
+      }
+
+      body.sb-open #sbScrim {
+        display: block;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        top: var(--hdr-h);
+        z-index: 40;
+        cursor: pointer
+      }
+
+      #sbScrim[hidden] {
+        display: none !important
+      }
+    }
+
+    @media (min-width: 901px) and (prefers-reduced-motion: reduce) {
+
+      #setup,
+      .stack {
+        transition: none
+      }
+    }
+
+    @media (min-width: 901px) and (max-width: 1279px) {
+      .setupChip .sc-sum {
+        display: none
+      }
+    }
+
+    @media (min-width: 901px) and (max-width: 1199px) {
+      .app {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 16px;
+      }
+
+      .stack {
+        display: grid;
+        grid-template-columns: clamp(270px, 31vw, 330px) minmax(0, 1fr);
+        gap: 16px;
+        align-items: start;
+      }
+
+      .stack > * {
+        min-width: 0;
+      }
+
+      #res {
+        grid-column: 1;
+        position: sticky;
+        top: 16px;
+        max-height: calc(100dvh - var(--hdr-h) - 32px);
+        overflow: auto;
+      }
+
+      #res .res-head {
+        grid-template-columns: 76px minmax(0, 1fr);
+        column-gap: 12px;
+        align-items: center;
+      }
+
+      #flaskSvg {
+        width: 76px;
+        height: 84px;
+        margin: 0;
+      }
+
+      #viewer,
+      #noAnim {
+        grid-column: 2;
+      }
+
+      /* Keep empty/non-reaction state balanced when viewer is hidden */
+      .stack:has(> #viewer[hidden]):has(> #noAnim[hidden]) {
+        grid-template-columns: minmax(0, 560px);
+        justify-content: center;
+      }
+
+      /* Neutralise floating glass styling in normal grid flow */
+      .glass {
+        background: transparent;
+        border: 0;
+        box-shadow: none;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+      }
+
+      #res.glass,
+      #noAnim.glass,
+      #viewer.glass:not(.expanded) {
+        background: var(--card);
+        border: 1px solid var(--rule);
+        border-radius: 14px;
+      }
+
+      #viewer:not(.expanded) .bench {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      #viewer:not(.expanded) #mol {
+        height: clamp(300px, 50vh, 420px);
+      }
+
+      #infoCard.glass {
+        padding-top: 12px;
+        border-top: 1px dashed var(--rule);
+        border-radius: 0;
+      }
+
+      #vbarChip {
+        flex-wrap: wrap;
+        gap: 6px 10px;
+      }
+
+      #playCard {
+        padding-top: 6px;
+      }
+    }
+
+    @media (min-width: 1200px) {
+      :root {
+        --gap: 16px;
+        --card-l-w: clamp(280px, 23vw, 340px);
+        --card-r-w: clamp(300px, 25vw, 380px);
+        --play-max-w: 760px;
+        --chip-max-w: 560px;
+        --glass-bg: rgba(14, 13, 12, .88);
+        --glass-bd: rgba(255, 255, 255, .10);
+        --card-r: 14px;
+        --fade: .22s;
+        --hint-top: 104px;
+      }
+
+      .glass {
+        background: var(--glass-bg);
+        border: 1px solid var(--glass-bd);
+        border-radius: var(--card-r);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, .45)
+      }
+
+      .app {
+        display: block;
+        padding: 0;
+        max-width: none
+      }
+
+      #appScroll {
+        overflow: hidden
+      }
+
+      .stack {
+        display: block
+      }
+
+      /* canvas */
+      #viewer {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        top: var(--hdr-h);
+        z-index: 1;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        max-height: none;
+        overflow: hidden
+      }
+
+      #noAnim {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        top: var(--hdr-h);
+        z-index: 1;
+        min-height: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        pointer-events: none
+      }
+
+      #varTabs {
+        position: fixed;
+        top: calc(var(--hdr-h) + 12px);
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 25;
+        margin: 0;
+        padding: 4px 6px;
+        border-radius: 999px;
+        background: var(--glass-bg);
+        border: 1px solid var(--glass-bd)
+      }
+
+      #viewer:not(.expanded) .bench,
+      #viewer .bench>div:first-child {
+        display: contents
+      }
+
+      #mol {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        max-height: none;
+        border: 0;
+        border-radius: 0;
+        contain: layout style paint
+      }
+
+      .molWrap {
+        display: contents
+      }
+
+      #rotHint {
+        top: var(--hint-top);
+        bottom: auto;
+        left: calc(var(--card-l-w) + 2 * var(--gap));
+        right: calc(var(--card-r-w) + 2 * var(--gap))
+      }
+
+      /* cards */
+      #res {
+        position: fixed;
+        z-index: 5;
+        left: var(--gap);
+        top: calc(var(--hdr-h) + var(--gap));
+        width: var(--card-l-w);
+        max-height: calc(100dvh - var(--hdr-h) - 2 * var(--gap));
+        overflow: auto
+      }
+
+      /* no mechanism shown: center the verdict (and "No animation" note) like the mid tier */
+      #appScroll:has(> .app > .stack > #viewer[hidden]) {
+        overflow-y: auto
+      }
+
+      .stack:has(> #viewer[hidden]) {
+        display: grid;
+        grid-template-columns: minmax(0, 560px);
+        justify-content: center;
+        align-content: start;
+        gap: var(--gap);
+        padding: var(--gap)
+      }
+
+      .stack:has(> #viewer[hidden]) > #res,
+      .stack:has(> #viewer[hidden]) > #noAnim {
+        position: static;
+        width: auto;
+        max-height: none;
+        overflow: visible;
+        background: var(--card);
+        border: 1px solid var(--rule);
+        border-radius: var(--card-r);
+        box-shadow: none;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        pointer-events: auto
+      }
+
+      .stack:has(> #viewer[hidden]) > #noAnim {
+        min-height: 220px
+      }
+
+      #infoCard {
+        position: absolute;
+        z-index: 5;
+        right: var(--gap);
+        top: var(--gap);
+        width: var(--card-r-w);
+        max-height: calc(100% - 2 * var(--gap));
+        overflow: auto;
+        padding: 14px
+      }
+
+      #playCard {
+        position: absolute;
+        z-index: 6;
+        bottom: var(--gap);
+        left: calc(var(--card-l-w) + 2 * var(--gap));
+        right: calc(var(--card-r-w) + 2 * var(--gap));
+        max-width: var(--play-max-w);
+        margin-inline: auto;
+        padding: 12px 14px
+      }
+
+      #vbarChip {
+        position: absolute;
+        z-index: 6;
+        top: var(--gap);
+        left: calc(var(--card-l-w) + 2 * var(--gap));
+        right: calc(var(--card-r-w) + 2 * var(--gap));
+        max-width: var(--chip-max-w);
+        margin-inline: auto;
+        padding: 6px 12px;
+        border-radius: 99px;
+        flex-wrap: nowrap;
+        white-space: nowrap;
+      }
+
+      #vbarChip #srcl {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      #res,
+      #infoCard,
+      #playCard,
+      #vbarChip {
+        transition: opacity var(--fade) ease, transform var(--fade) ease
+      }
+
+      #res,
+      #infoCard {
+        transition: opacity var(--fade) ease, transform var(--fade) ease, visibility 0s linear 0s
+      }
+
+      /* focus mode */
+      body.focus #res {
+        opacity: 0;
+        transform: translateX(-24px);
+        pointer-events: none;
+        visibility: hidden;
+        transition: opacity var(--fade) ease, transform var(--fade) ease, visibility 0s linear var(--fade)
+      }
+
+      body.focus #infoCard {
+        opacity: 0;
+        transform: translateX(24px);
+        pointer-events: none;
+        visibility: hidden;
+        transition: opacity var(--fade) ease, transform var(--fade) ease, visibility 0s linear var(--fade)
+      }
+
+      body.focus #playCard,
+      body.focus #vbarChip {
+        left: var(--gap);
+        right: var(--gap)
+      }
+
+      body.focus #rotHint {
+        left: var(--gap);
+        right: var(--gap)
+      }
+
+      /* drawer dim: blur on the scrim (a filter on .stack would break the fixed cards) */
+      body.sb-open #sbScrim {
+        display: block;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        top: var(--hdr-h);
+        z-index: 40;
+        cursor: pointer;
+        background: rgba(0, 0, 0, .25);
+        -webkit-backdrop-filter: blur(2px) brightness(.6);
+        backdrop-filter: blur(2px) brightness(.6)
+      }
+    }
+
+    @media (min-width: 1200px) and (prefers-reduced-motion: reduce) {
+
+      #res,
+      #infoCard,
+      #playCard,
+      #vbarChip {
+        transition: none
+      }
+    }
